@@ -137,3 +137,7 @@ node bin/agy-relay.mjs dispatch --preset scout --cwd /path/to/repo --task "Summa
 - `GET|POST /api/runs`, `GET /api/runs/:id`, `POST /api/runs/:id/cancel`, `GET /api/runs/:id/events` (SSE)
 - `POST /mcp` (Streamable HTTP MCP server)
 - `POST /mcp/bridge/:runId` (Per-run scoped MCP bridge for Antigravity)
+
+## License
+
+MIT, see [LICENSE](LICENSE).
