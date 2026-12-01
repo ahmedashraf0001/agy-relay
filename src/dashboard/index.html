@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>agy-relay — Live Subagent Operations</title>
+    <link rel="stylesheet" href="/dashboard/app.css" />
+    <script nonce="__CSP_NONCE__" src="/dashboard/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor" />
+          <rect x="14" y="2" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" />
+          <rect x="2" y="14" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M14 18h8M18 14v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <h1>agy-relay</h1>
+          <span class="scope-label">Claude Code -&gt; Antigravity Subagents</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="conn-badge" class="conn-badge" role="status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="conn-text">Connecting</span>
+        </span>
+        <div class="filter-group" role="group" aria-label="Filter runs by status">
+          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="running">Active</button>
+          <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+          <button type="button" class="filter-btn" data-filter="failed">Failed</button>
+        </div>
+        <button type="button" id="refresh-btn" class="action-btn">Refresh</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="metrics-strip" aria-label="Relay metrics summary">
+        <div class="metric">
+          <span class="metric-label">Active Subagents</span>
+          <strong id="m-active" class="metric-val metric-primary">0</strong>
+          <span id="m-active-sub" class="metric-sub">idle</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Est. Claude Tokens Saved</span>
+          <strong id="m-saved" class="metric-val">0</strong>
+          <span id="m-saved-sub" class="metric-sub">offloaded minus terse return</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Agy Tokens Handled</span>
+          <strong id="m-agy-tokens" class="metric-val">0</strong>
+          <span id="m-returned-sub" class="metric-sub">0 returned to Claude</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Inside Tool Steps</span>
+          <strong id="m-tools" class="metric-val">0</strong>
+          <span id="m-runs-sub" class="metric-sub">across 0 runs</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">MCP Guard Denials</span>
+          <strong id="m-blocked" class="metric-val">0</strong>
+          <span class="metric-sub">hard-blocked via PreToolUse</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Completion Rate</span>
+          <strong id="m-rate" class="metric-val">—</strong>
+          <span id="m-failed-sub" class="metric-sub">0 failed</span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="active-heading">
+        <div class="panel-head">
+          <h2 id="active-heading">Active Workers — Inside Work Right Now</h2>
+          <span id="active-count-label" class="muted">0 running</span>
+        </div>
+        <div id="active-workers" class="workers-grid"></div>
+      </section>
+
+      <section class="workspace-split">
+        <div class="panel runs-panel">
+          <div class="panel-head">
+            <h2 id="runs-heading">Subagent Runs</h2>
+            <span id="runs-count-label" class="muted">0 shown</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="runs-heading" class="table-wrapper">
+            <table class="runs-table">
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Model / Preset</th>
+                  <th scope="col">Current Work</th>
+                  <th scope="col" class="num">Steps</th>
+                  <th scope="col" class="num">Tokens (Agy -&gt; Claude)</th>
+                  <th scope="col" class="num">Time</th>
+                </tr>
+              </thead>
+              <tbody id="runs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="panel inspector-panel" aria-labelledby="inspector-heading">
+          <div class="panel-head">
+            <h2 id="inspector-heading">Inside-Work Inspector</h2>
+            <div id="inspector-actions" class="inspector-actions"></div>
+          </div>
+          <div id="inspector-body" class="inspector-body" aria-live="polite">
+            <p class="empty-note">Select a subagent run to inspect its live tool steps, token economy, MCP guard log, and handoff response.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel bottom-accordions" aria-label="Shared context and quota state">
+        <details id="contexts-details">
+          <summary>Shared Context Blackboards <span id="contexts-count" class="count-tag">0</span></summary>
+          <div id="contexts-list" class="contexts-grid"></div>
+        </details>
+        <details id="quota-details">
+          <summary>Model Quota Cooldowns <span id="quota-count" class="count-tag">0</span></summary>
+          <div id="quota-list" class="quota-box"></div>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

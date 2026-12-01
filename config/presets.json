@@ -1,0 +1,161 @@
+{
+  "defaultPreset": "scout",
+  "presets": {
+    "quick": {
+      "description": "Fast, low-effort read-only checks, summaries, and targeted lookups.",
+      "modelFamily": "gemini-4-hydrogen",
+      "effort": "low",
+      "mode": "read-only",
+      "timeoutMs": 300000,
+      "stallTimeoutMs": 120000,
+      "fallbackChain": ["gemini-4-hydrogen-medium"],
+      "skills": {
+        "mode": "auto",
+        "maxSkills": 2,
+        "tokenBudget": 2000,
+        "injectionStyle": "summary"
+      },
+      "mcps": {
+        "mode": "none"
+      },
+      "contextBudgetTokens": 2500
+    },
+    "scout": {
+      "description": "Default safe codebase exploration, analysis, and second opinions (read-only).",
+      "modelFamily": "gemini-4-hydrogen",
+      "effort": "medium",
+      "mode": "read-only",
+      "timeoutMs": 600000,
+      "stallTimeoutMs": 180000,
+      "fallbackChain": ["gemini-4-hydrogen-high", "gemini-4-neon-low"],
+      "skills": {
+        "mode": "auto",
+        "maxSkills": 3,
+        "tokenBudget": 3500,
+        "injectionStyle": "auto"
+      },
+      "mcps": {
+        "mode": "none"
+      },
+      "contextBudgetTokens": 4000
+    },
+    "review": {
+      "description": "Thorough read-only code review, audit, and bug hunting.",
+      "modelFamily": "gemini-4-neon",
+      "effort": "medium",
+      "mode": "read-only",
+      "timeoutMs": 900000,
+      "stallTimeoutMs": 300000,
+      "fallbackChain": ["gemini-4-carbon-medium", "gemini-4-hydrogen-high"],
+      "skills": {
+        "mode": "auto",
+        "maxSkills": 4,
+        "tokenBudget": 5000,
+        "injectionStyle": "auto",
+        "preferredTags": ["review", "debug", "security", "test"]
+      },
+      "mcps": {
+        "mode": "none"
+      },
+      "contextBudgetTokens": 6000
+    },
+    "implement": {
+      "description": "Bounded implementation, scaffolding, refactoring, and test authoring (write-enabled).",
+      "modelFamily": "gemini-4-neon",
+      "effort": "medium",
+      "mode": "write",
+      "timeoutMs": 1800000,
+      "stallTimeoutMs": 420000,
+      "fallbackChain": ["gemini-4-carbon-medium", "gemini-4-hydrogen-high"],
+      "skills": {
+        "mode": "auto",
+        "maxSkills": 4,
+        "tokenBudget": 6000,
+        "injectionStyle": "auto"
+      },
+      "mcps": {
+        "mode": "none"
+      },
+      "contextBudgetTokens": 6000
+    },
+    "ui-craft": {
+      "description": "Frontend, UI, animation, and visual verification tasks with design skills and browser/Figma MCPs.",
+      "modelFamily": "gemini-4-neon",
+      "effort": "high",
+      "mode": "write",
+      "timeoutMs": 2400000,
+      "stallTimeoutMs": 480000,
+      "fallbackChain": ["gemini-4-carbon-high", "gemini-4-hydrogen-high"],
+      "skills": {
+        "mode": "auto",
+        "maxSkills": 5,
+        "tokenBudget": 8000,
+        "injectionStyle": "auto",
+        "preferredTags": ["ui", "frontend", "design", "animation", "react", "css", "web"]
+      },
+      "mcps": {
+        "mode": "allow",
+        "allow": ["playwright", "figma"]
+      },
+      "contextBudgetTokens": 7000
+    },
+    "deep": {
+      "description": "High-effort complex engineering, multi-file architecture, and hard debugging (write-enabled).",
+      "modelFamily": "gemini-4-carbon",
+      "effort": "high",
+      "mode": "write",
+      "timeoutMs": 2700000,
+      "stallTimeoutMs": 600000,
+      "fallbackChain": ["gemini-4-neon-high", "gemini-4-hydrogen-high"],
+      "skills": {
+        "mode": "auto",
+        "maxSkills": 5,
+        "tokenBudget": 8000,
+        "injectionStyle": "auto"
+      },
+      "mcps": {
+        "mode": "none"
+      },
+      "contextBudgetTokens": 8000
+    },
+    "architect": {
+      "description": "Maximum-reasoning read-only design, trade-off analysis, and planning.",
+      "modelFamily": "gemini-4-carbon",
+      "effort": "high",
+      "mode": "read-only",
+      "timeoutMs": 1800000,
+      "stallTimeoutMs": 480000,
+      "fallbackChain": ["gemini-4-neon-high"],
+      "skills": {
+        "mode": "auto",
+        "maxSkills": 4,
+        "tokenBudget": 6000,
+        "injectionStyle": "auto"
+      },
+      "mcps": {
+        "mode": "none"
+      },
+      "contextBudgetTokens": 8000
+    },
+    "orchestrator": {
+      "description": "Recommended sub-orchestrator mode: coordinates multi-part tasks and internal Antigravity subagents, returning one terse verified summary to Claude.",
+      "modelFamily": "gemini-4-carbon",
+      "effort": "high",
+      "mode": "write",
+      "responseStyle": "terse",
+      "timeoutMs": 2700000,
+      "stallTimeoutMs": 600000,
+      "fallbackChain": ["gemini-4-neon-high", "gemini-4-hydrogen-high"],
+      "skills": {
+        "mode": "auto",
+        "maxSkills": 5,
+        "tokenBudget": 7000,
+        "injectionStyle": "auto"
+      },
+      "mcps": {
+        "mode": "none"
+      },
+      "contextBudgetTokens": 8000
+    }
+  }
+}

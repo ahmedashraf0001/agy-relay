@@ -1,0 +1,19 @@
+{
+  "roots": [
+    { "path": "~/.claude/skills", "source": "claude-global", "priority": 30 },
+    { "path": "~/.agents/skills", "source": "agents-global", "priority": 20 },
+    { "path": "~/.gemini/config/skills", "source": "gemini-global", "priority": 10 }
+  ],
+  "workspaceRelativeRoots": [
+    { "path": ".claude/skills", "source": "claude-workspace", "priority": 100 },
+    { "path": ".agents/skills", "source": "agents-workspace", "priority": 90 }
+  ],
+  "autoExclude": [
+    "orchestrator",
+    "agy-delegate",
+    "agy-relay",
+    "codex-delegate",
+    "delegate-setup",
+    "handoff"
+  ]
+}
