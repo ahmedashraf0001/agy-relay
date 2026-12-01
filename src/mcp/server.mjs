@@ -93,7 +93,7 @@ export function createRelayMcpServer(core) {
         cwd: z.string().optional().describe("Absolute path to target workspace/repo (defaults to current working dir)"),
         preset: z.string().optional().describe("Named preset (e.g. quick, scout, review, implement, ui-craft, deep, architect, orchestrator)"),
         model: z.string().optional().describe("Exact agy model ID override (e.g. gemini-4-neon-high)"),
-        modelFamily: z.string().optional().describe("Model family (e.g. gemini-4-hydrogen, gemini-4-neon, gemini-4-carbon; never argon)"),
+        modelFamily: z.string().optional().describe("Model family (e.g. gemini-4-hydrogen, gemini-4-neon, gemini-4-carbon, claude-sonnet-5-5, claude-opus-5-5; never argon)"),
         effort: z.enum(VALID_EFFORTS).optional().describe("Reasoning effort override: low, medium, high, xhigh, max"),
         mode: z.enum(VALID_MODES).optional().describe("Execution permission mode: read-only (default), sandbox-write, or write"),
         responseStyle: z

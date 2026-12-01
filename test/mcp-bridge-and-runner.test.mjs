@@ -189,7 +189,7 @@ console.log(JSON.stringify({ event: "result", result: { conversation_id: "conv-1
     execModels: () => ({
       models: [
         { id: "gemini-4-neon-medium", label: "Neon Medium", family: "gemini-4-neon", effort: "medium" },
-        { id: "gemini-4-carbon-medium", label: "Carbon Medium", family: "gemini-4-carbon", effort: "medium" },
+        { id: "claude-sonnet-5-5-medium", label: "Claude Sonnet 5.5 (Medium)", family: "claude-sonnet-5-5", effort: "medium" },
       ],
       error: null,
     }),
@@ -206,7 +206,7 @@ console.log(JSON.stringify({ event: "result", result: { conversation_id: "conv-1
     assert.equal(result.status, "completed");
     assert.equal(result.attempts.length, 2);
     assert.equal(result.attempts[0].model, "gemini-4-neon-medium");
-    assert.equal(result.attempts[1].model, "gemini-4-carbon-medium");
+    assert.equal(result.attempts[1].model, "claude-sonnet-5-5-medium");
     assert.equal(result.conversationId, "conv-123");
     assert.equal(result.usage.total_tokens, 120);
     assert.equal(core.modelManager.isQuotaExhausted("gemini-4-neon-medium"), true);

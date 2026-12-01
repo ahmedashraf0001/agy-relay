@@ -41,6 +41,8 @@ Claude tokens are the scarce budget; Antigravity (`agy`) runs on its own subscri
 | Frontend / UI / browser check / Figma | `ui-craft` (`gemini-4-neon`, `high`, `write`) | `preset: "ui-craft"`, `mcps: ["playwright"]` (or preset) |
 | Deep single-thread engineering / hard debugging | `deep` (`gemini-4-carbon`, `high`, `write`) | `preset: "deep"`, `effort: "high"` |
 | Architecture design / trade-off plan (no edits) | `architect` (`gemini-4-carbon`, `high`, `read-only`) | `preset: "architect"` |
+| Judgment-heavy edit/review, or Gemini quota exhausted | `sonnet` (`claude-sonnet-5-5`, `medium`, `write`) | `preset: "sonnet"` |
+| Hardest engineering when Carbon is not enough | `opus` (`claude-opus-5-5`, `high`, `write`) | `preset: "opus"` |
 | Final architectural judgment, trade-offs, git commit | Keep in Claude (Orchestrator) | Inline (small reads + final gate verification + `git commit`) |
 
 ### Step-by-Step Relay Usage

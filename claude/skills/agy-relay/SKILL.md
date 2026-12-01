@@ -25,6 +25,9 @@ Call `agy_presets` (`action: "list"`) or `agy_models` if unsure what is availabl
 | `deep` | `gemini-4-carbon` | `high` | `write` | Complex multi-file engineering |
 | `architect` | `gemini-4-carbon` | `high` | `read-only` | Deep design trade-offs & architectural planning |
 | `orchestrator` *(recommended for multi-part work)* | `gemini-4-carbon` | `high` | `write` | Sub-orchestrator mode: coordinates multi-file workstreams & internal Antigravity subagents, returning one terse verified summary |
+| `sonnet` | `claude-sonnet-5-5` | `medium` | `write` | Claude Sonnet via agy (separate quota from Gemini): judgment-heavy edits and reviews |
+| `opus` | `claude-opus-5-5` | `high` | `write` | Claude Opus via agy (separate quota): hardest engineering and architecture |
+nEvery Gemini preset lists its Claude-in-agy equivalent first in `fallbackChain` (Sonnet for hydrogen/neon presets, Opus for carbon presets), because Gemini quota is account-wide and Claude-in-agy has its own quota.
 
 Safety rule: if neither `preset` nor `mode` is set, the relay defaults to `read-only`. Pass `mode: "write"` (or pick a write preset like `implement`, `ui-craft`, `deep`, `orchestrator`) only when edits are intended. Never ask Antigravity to `git commit` or `git push` — Claude Code verifies gates and commits.
 

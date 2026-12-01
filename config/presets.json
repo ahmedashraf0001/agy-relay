@@ -8,7 +8,7 @@
       "mode": "read-only",
       "timeoutMs": 300000,
       "stallTimeoutMs": 120000,
-      "fallbackChain": ["gemini-4-hydrogen-medium"],
+      "fallbackChain": ["claude-sonnet-5-5-low", "gemini-4-hydrogen-medium"],
       "skills": {
         "mode": "auto",
         "maxSkills": 2,
@@ -27,7 +27,7 @@
       "mode": "read-only",
       "timeoutMs": 600000,
       "stallTimeoutMs": 180000,
-      "fallbackChain": ["gemini-4-hydrogen-high", "gemini-4-neon-low"],
+      "fallbackChain": ["claude-sonnet-5-5-medium", "gemini-4-hydrogen-high", "gemini-4-neon-low"],
       "skills": {
         "mode": "auto",
         "maxSkills": 3,
@@ -46,7 +46,7 @@
       "mode": "read-only",
       "timeoutMs": 900000,
       "stallTimeoutMs": 300000,
-      "fallbackChain": ["gemini-4-carbon-medium", "gemini-4-hydrogen-high"],
+      "fallbackChain": ["claude-sonnet-5-5-medium", "gemini-4-carbon-medium", "gemini-4-hydrogen-high"],
       "skills": {
         "mode": "auto",
         "maxSkills": 4,
@@ -66,7 +66,7 @@
       "mode": "write",
       "timeoutMs": 1800000,
       "stallTimeoutMs": 420000,
-      "fallbackChain": ["gemini-4-carbon-medium", "gemini-4-hydrogen-high"],
+      "fallbackChain": ["claude-sonnet-5-5-medium", "gemini-4-carbon-medium", "gemini-4-hydrogen-high"],
       "skills": {
         "mode": "auto",
         "maxSkills": 4,
@@ -85,7 +85,7 @@
       "mode": "write",
       "timeoutMs": 2400000,
       "stallTimeoutMs": 480000,
-      "fallbackChain": ["gemini-4-carbon-high", "gemini-4-hydrogen-high"],
+      "fallbackChain": ["claude-sonnet-5-5-high", "gemini-4-carbon-high", "gemini-4-hydrogen-high"],
       "skills": {
         "mode": "auto",
         "maxSkills": 5,
@@ -106,7 +106,7 @@
       "mode": "write",
       "timeoutMs": 2700000,
       "stallTimeoutMs": 600000,
-      "fallbackChain": ["gemini-4-neon-high", "gemini-4-hydrogen-high"],
+      "fallbackChain": ["claude-opus-5-5-high", "gemini-4-neon-high", "gemini-4-hydrogen-high"],
       "skills": {
         "mode": "auto",
         "maxSkills": 5,
@@ -125,7 +125,7 @@
       "mode": "read-only",
       "timeoutMs": 1800000,
       "stallTimeoutMs": 480000,
-      "fallbackChain": ["gemini-4-neon-high"],
+      "fallbackChain": ["claude-opus-5-5-high", "gemini-4-neon-high"],
       "skills": {
         "mode": "auto",
         "maxSkills": 4,
@@ -145,11 +145,49 @@
       "responseStyle": "terse",
       "timeoutMs": 2700000,
       "stallTimeoutMs": 600000,
-      "fallbackChain": ["gemini-4-neon-high", "gemini-4-hydrogen-high"],
+      "fallbackChain": ["claude-opus-5-5-high", "gemini-4-neon-high", "gemini-4-hydrogen-high"],
       "skills": {
         "mode": "auto",
         "maxSkills": 5,
         "tokenBudget": 7000,
+        "injectionStyle": "auto"
+      },
+      "mcps": {
+        "mode": "none"
+      },
+      "contextBudgetTokens": 8000
+    },
+    "sonnet": {
+      "description": "Claude Sonnet 5.5 via agy (separate quota from Gemini): bounded implementation, reviews, judgment-heavy edits (write-enabled).",
+      "modelFamily": "claude-sonnet-5-5",
+      "effort": "medium",
+      "mode": "write",
+      "timeoutMs": 1800000,
+      "stallTimeoutMs": 420000,
+      "fallbackChain": ["claude-opus-5-5-medium", "gemini-4-neon-medium"],
+      "skills": {
+        "mode": "auto",
+        "maxSkills": 4,
+        "tokenBudget": 6000,
+        "injectionStyle": "auto"
+      },
+      "mcps": {
+        "mode": "none"
+      },
+      "contextBudgetTokens": 6000
+    },
+    "opus": {
+      "description": "Claude Opus 5.5 via agy (separate quota from Gemini): hardest multi-file engineering, architecture, tricky debugging (write-enabled).",
+      "modelFamily": "claude-opus-5-5",
+      "effort": "high",
+      "mode": "write",
+      "timeoutMs": 2700000,
+      "stallTimeoutMs": 600000,
+      "fallbackChain": ["claude-sonnet-5-5-high", "gemini-4-carbon-high"],
+      "skills": {
+        "mode": "auto",
+        "maxSkills": 5,
+        "tokenBudget": 8000,
         "injectionStyle": "auto"
       },
       "mcps": {
